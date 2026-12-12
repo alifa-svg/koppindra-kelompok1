@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin — Stock Opname Digital KOPPINDRA</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="layout">
+  <main class="konten" id="isi" style="max-width:900px; margin:0 auto"></main>
+</div>
+<script src="js/data.js"></script>
+<script src="js/store.js"></script>
+<script src="js/ui.js"></script>
+<script>
+const sesi = sesiWajib('admin');
+pasangTopbar(sesi);
+function render() {
+  const s = Store.load();
+  document.getElementById('isi').innerHTML = `
+    <h1 class="judul-halaman">Admin — Data Pengguna, Rak, dan Sinkronisasi</h1>
+    <p class="sub-halaman">Pada versi produksi, data barang dan stok diambil dari aplikasi penjualan melalui REST API atau impor berkas (lihat BAB III laporan).</p>
+    <div class="kartu">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px">
+        <h3 style="margin:0">Sinkronisasi data barang</h3>
+        <button class="btn btn-hijau btn-kecil" id="btnSinkron">Sinkronkan Sekarang (simulasi)</button>
+      </div>
+      <p class="bantuan">Mengambil data barang dan stok terbaru dari aplikasi penjualan. Pada demo ini, sinkronisasi hanya disimulasikan.</p>
+    </div>
+    <div class="kartu"><h3>Data pengguna (${s.users.length})</h3>
+      <table><thead><tr><th>Username</th><th>Nama</th><th>Peran</th></tr></thead>
+      <tbody>${s.users.map((u) => `<tr><td>${u.username}</td><td>${esc(u.nama)}</td><td><span class="badge b-hijau">${esc(u.label)}</span></td></tr>`).join('')}</tbody></table>
+    </div>
+    <div class="kartu"><h3>Data rak (${s.rak.length})</h3>
+      <table><thead><tr><th>Rak</th><th>Kategori</th><th class="angka">Jumlah barang</th><th>Petugas default</th></tr></thead>
+      <tbody>${s.rak.map((r) => `<tr><td><b>${r.kode}</b></td><td>${esc(r.kategori)}</td>
+        <td class="angka">${s.barang.filter((b) => b.rak === r.kode).length}</td><td>${esc(r.petugas)}</td></tr>`).join('')}</tbody></table>
+    </div>
+    <div class="kartu" style="border-color:#F0C9C9">
+      <h3>Data demo</h3>
+      <p class="bantuan" style="margin-bottom:10px">Mengembalikan seluruh data (barang, riwayat, SO berjalan) ke kondisi awal demo.</p>
+      <button class="btn btn-merah btn-kecil" id="btnReset">Reset Data Demo</button>
+    </div>`;
+  document.getElementById('btnSinkron').addEventListener('click', () => {
+    toast(s.barang.length + ' barang disinkronkan dari aplikasi penjualan (simulasi).');
+  });
+  document.getElementById('btnReset').addEventListener('click', () => {
+    Store.reset(); toast('Data demo dikembalikan ke kondisi awal.'); location.href = 'index.html';
+  });
+}
+render();
+</script>
+</body>
+</html>

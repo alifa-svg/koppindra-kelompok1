@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Masuk — Stock Opname Digital KOPPINDRA</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="login-wrap">
+  <div class="login-card">
+    <div class="login-logo">
+      <img src="img/logo-koppindra.png" alt="Logo KOPPINDRA">
+      <img src="img/logo-unindra.png" alt="Logo Unindra">
+    </div>
+    <h1>KOPPINDRA</h1>
+    <p class="sub">Stock Opname Digital — versi demo (data ilustrasi)</p>
+
+    <form id="formLogin">
+      <div class="form-baris">
+        <label for="u">NIP / Username</label>
+        <input id="u" autocomplete="username" placeholder="contoh: dina" required>
+      </div>
+      <div class="form-baris">
+        <label for="p">Password</label>
+        <input id="p" type="password" autocomplete="current-password" placeholder="123456" required>
+      </div>
+      <button class="btn btn-hijau" style="width:100%" type="submit">Masuk</button>
+    </form>
+
+    <div class="demo-akun">
+      <b>Akun demo</b> (password semua: <b>123456</b>)<br>
+      Kepala Operasional: <b>dina</b> · Petugas: <b>rina</b>, <b>budi</b>, <b>sari</b>, <b>andi</b> · Admin: <b>admin</b>
+    </div>
+  </div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/store.js"></script>
+<script>
+document.getElementById('formLogin').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const u = Store.login(document.getElementById('u').value, document.getElementById('p').value);
+  if (!u) { alert('Username atau password salah. Coba akun demo pada kotak hijau.'); return; }
+  location.href = u.peran === 'petugas' ? 'petugas.html' : (u.peran === 'kepala' ? 'kepala.html' : 'admin.html');
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lembar Barcode Demo — KOPPINDRA</title>
+<link rel="stylesheet" href="css/style.css">
+<script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
+<style>
+  .lembar { max-width: 960px; margin: 0 auto; padding: 20px; }
+  .grid-bc { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+  .bc { background: #fff; border: 1px solid var(--garis); border-radius: 10px; padding: 10px; text-align: center; }
+  .bc .nm { font-size: 12px; font-weight: 600; min-height: 32px; }
+  svg { max-width: 100%; }
+  @media print { .no-print { display: none; } .bc { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<div class="lembar">
+  <div class="kartu no-print">
+    <h3>Lembar Barcode Demo (data ilustrasi)</h3>
+    <p class="bantuan">Untuk demo pemindaian: buka halaman ini di laptop, lalu pindai dari HP melalui tombol
+    <b>Pindai Barcode</b> di halaman petugas. Barcode memakai format CODE128 berisi kode barang.
+    Butuh internet untuk memuat pustaka barcode. Halaman ini juga bisa dicetak.</p>
+    <button class="btn btn-hijau btn-kecil" onclick="print()">Cetak Lembar</button>
+    <a class="btn btn-putih btn-kecil" href="index.html">Kembali</a>
+  </div>
+  <div class="grid-bc" id="grid"></div>
+</div>
+<script src="js/data.js"></script>
+<script>
+const grid = document.getElementById('grid');
+SEED_BARANG.forEach((b) => {
+  const div = document.createElement('div');
+  div.className = 'bc';
+  div.innerHTML = `<div class="nm">${b.nama}</div><svg id="bc-${b.kode}"></svg>`;
+  grid.appendChild(div);
+});
+if (typeof JsBarcode !== 'undefined') {
+  SEED_BARANG.forEach((b) => JsBarcode('#bc-' + b.kode, b.kode, { format: 'CODE128', height: 46, fontSize: 13, margin: 4 }));
+} else {
+  grid.innerHTML = '<p class="bantuan">Pustaka barcode tidak termuat (butuh internet). Gunakan input ketik kode pada halaman petugas.</p>';
+}
+</script>
+</body>
+</html>

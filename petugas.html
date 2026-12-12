@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Petugas — Stock Opname Digital KOPPINDRA</title>
+<link rel="stylesheet" href="css/style.css">
+<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+</head>
+<body>
+
+<div class="hp" id="isi"></div>
+
+<div class="aksi-bawah" id="aksiBawah" style="display:none">
+  <button class="btn btn-hijau" id="btnScan">Pindai Barcode</button>
+  <button class="btn btn-putih" id="btnKirim">Kirim Hasil Rak</button>
+</div>
+
+<!-- modal input hitung -->
+<div class="modal-latar" id="modalInput">
+  <div class="modal">
+    <h3 id="mNama">—</h3>
+    <div class="kd" id="mKode">—</div>
+    <div class="form-baris">
+      <label>Jumlah fisik</label>
+      <div class="stepper">
+        <button type="button" id="mMinus">−</button>
+        <input id="mFisik" type="number" min="0" inputmode="numeric">
+        <button type="button" id="mPlus">+</button>
+      </div>
+      <p class="bantuan" style="text-align:center">Stok sistem disembunyikan agar hasil hitung objektif.</p>
+    </div>
+    <div class="form-baris">
+      <label for="mAlasan">Alasan selisih</label>
+      <select id="mAlasan">
+        <option value="">Pilih alasan…</option>
+        <option>Rusak</option>
+        <option>Hilang</option>
+        <option>Salah catat</option>
+      </select>
+      <p class="bantuan">Wajib diisi hanya jika jumlah berbeda dengan stok sistem.</p>
+    </div>
+    <div class="form-baris">
+      <label for="mCatatan">Catatan (opsional)</label>
+      <input id="mCatatan" placeholder="Tulis catatan…">
+    </div>
+    <div style="display:flex; gap:10px">
+      <button class="btn btn-putih" style="flex:1" id="mBatal">Batal</button>
+      <button class="btn btn-hijau" style="flex:1" id="mSimpan">Simpan Hitungan</button>
+    </div>
+  </div>
+</div>
+
+<!-- modal pemindai -->
+<div class="modal-latar" id="modalScan">
+  <div class="modal">
+    <h3>Pindai Barcode</h3>
+    <div class="kd">Arahkan kamera ke barcode barang (contoh barcode: buka <b>barcodes.html</b> di layar lain).</div>
+    <div class="scan-area"><div id="scanBox"></div></div>
+    <p class="bantuan" id="scanInfo">Kamera butuh izin dan koneksi HTTPS/localhost.</p>
+    <div class="form-baris" style="margin-top:10px">
+      <label for="kodeManual">Atau ketik kode barang</label>
+      <input id="kodeManual" placeholder="contoh: BK-003" style="text-transform:uppercase">
+    </div>
+    <div style="display:flex; gap:10px">
+      <button class="btn btn-putih" style="flex:1" id="scanTutup">Tutup</button>
+      <button class="btn btn-hijau" style="flex:1" id="kodeCari">Buka Barang</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/store.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/petugas.js"></script>
+</body>
+</html>
